@@ -1,0 +1,26 @@
+﻿@model AtasozuDefteri.Models.Atasozu
+@{
+    ViewData["Title"] = "Yeni Atasözü Ekle";
+}
+<div class="row mt-4">
+    <div class="col-md-6 offset-md-3">
+        <h2>Yeni Atasözü Ekle</h2>
+        <form asp-action="Ekle" method="post">
+            <div class="mb-3">
+                <label asp-for="Metin" class="form-label">Atasözü Metni</label>
+                <!-- Öğrencilere buradaki name atributlarının model ile nasıl
+                eşleştiği anlatılacak -->
+                <input asp-for="Metin" class="form-control" placeholder="Örn:
+Damlaya damlaya göl olur." />
+                <span asp-validation-for="Metin" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
